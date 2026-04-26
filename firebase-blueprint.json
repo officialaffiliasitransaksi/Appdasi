@@ -1,0 +1,49 @@
+{
+  "entities": {
+    "Config": {
+      "title": "Application Configuration",
+      "description": "Global settings for the application",
+      "type": "object",
+      "properties": {
+        "sliderImages": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of URLs for the hero slider"
+        },
+        "chairmanPhoto": {
+          "type": "string",
+          "description": "URL of the chairman's photo"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of the last update"
+        }
+      },
+      "required": ["sliderImages", "chairmanPhoto", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "A stevia product item",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "tag": { "type": "string" },
+        "img": { "type": "string" },
+        "description": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["name", "tag", "img", "order"]
+    }
+  },
+  "firestore": {
+    "settings/config": {
+      "schema": "Config",
+      "description": "Global application configuration"
+    },
+    "products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of products"
+    }
+  }
+}
